@@ -1,0 +1,320 @@
+@font-face{
+    font-family: poppins;
+    src: url(font/Poppins-Regular.ttf);
+    font-weight: 400;
+}
+@font-face{
+    font-family: poppins;
+    src: url(font/Poppins-SemiBold.ttf);
+    font-weight: 600;
+}
+@font-face{
+    font-family: aboreto;
+    src: url(font/Aboreto-Regular.ttf);
+    font-weight: 400;
+}
+:root{
+    --border-color: #fff5;
+    --w-img: 500px;
+    --hitung: calc(3 / 2);
+}
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    text-decoration: none;
+}
+body{
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    background-color: #4f8b69;
+    font-size: 16px;
+    font-family: poppins;
+}
+header {
+    display: grid;
+    grid-template-columns: 80px 1fr calc(var(--w-img) * var(--hitung));
+    grid-template-rows: 80px;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid var(--border-color);
+}
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.logo img{
+    width: 85%;
+}
+nav{
+    border-left: 1px solid var(--border-color);
+    height: 100%;
+    display: flex;    
+    justify-content: end;
+    align-items: center;
+    gap: 30px;
+    /* margin-left: auto; */
+    padding-right: 30px;
+    padding-left: 1rem;
+}
+nav a{
+    color: rgb(40, 40, 40);
+    font-weight: 600;
+    transition: .3s;
+}
+nav a:hover{
+    color: black;
+}
+
+.korosal{
+    margin-top: -80px;
+    width: 100%;
+    height: 99.8vh;
+    overflow: hidden;
+}
+.korosal .list{
+    height: 100%;
+    position: relative;
+}
+.korosal .list::before{
+    position: absolute;
+    width: var(--w-img);
+    height: 100%;
+    content: '';
+    /* background-color: red; */
+    top: 0;
+    left: calc(100% - calc(var(--w-img) * var(--hitung)));
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    z-index: 10;
+    pointer-events: none;
+}
+.korosal .list::after{
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    content: '';
+    /* background-color: red; */
+    width: 400px;
+    height: 300px;
+    z-index: 10;
+    pointer-events: none;
+    border-radius: 20px 50px 110px 230px;
+    filter: blur(150px);
+    opacity: .6;
+}
+.korosal .list .item{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.korosal .list .item .img{
+    width:  var(--w-img);
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: calc(100% - calc(var(--w-img) * var(--hitung)));
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    font-weight: 500;
+}
+.korosal .list .item .img img{
+    width: 90%;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 150px 50px #9a0c0c55);
+}
+.korosal .list .item .img figcaption{
+    font-family: aboreto;
+    font-weight: bold;
+    font-size: 1.3em;
+    text-align: right;
+    margin-bottom: 30px;
+}
+.list .item .main-content{
+    height: 100%;
+    display: grid;
+    grid-template-columns: calc(100% - calc(var(--w-img) * var(--hitung)));
+}
+.main-content .content{
+    padding: 150px 20px 20px 80px;
+}
+.main-content .content h2{
+    font-size: 4em;
+    font-family: aboreto;
+}
+.main-content .content .harga{
+    font-family: aboreto;
+    font-size: 2.3em;
+    margin: 20px 0;
+}
+.deskripsi{
+    line-height: 1.2rem;
+}
+.main-content .content .addToCart{
+    background-color: #4f8b69;
+    color: #fff;
+    padding: 10px 30px;
+    font-family: poppins;
+    font-size: large;
+    font-weight: 500;
+    border-radius: 30px;
+    border: none;
+    margin-top: 20px;
+    transition: .5s;
+    cursor: pointer;
+}
+.main-content .content .addToCart:hover{
+    background-color: #4b7e62;
+}
+.panah{
+    position: absolute;
+    display: grid;
+    grid-template-columns: repeat(2, 50px);
+    grid-template-rows: 50px;
+    justify-content: end;
+    bottom: 20px;
+    width: calc(100% - calc(var(--w-img) * var(--hitung)));
+    gap: 10px;
+}
+.panah button{
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 2rem;
+    font-weight: 600;
+    font-family: monospace;
+    line-height: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px #5555; 
+    cursor: pointer;
+    transition: .5s;
+    color: white;
+}
+.panah button:hover{
+    background-color: rgba(255, 255, 255, 0.507);
+}
+
+.korosal .list .item{
+    display: none;
+}
+.korosal .list .item.active,
+.korosal .list .item.other_one,
+.korosal .list .item.other_two{
+    display: block;
+}
+.korosal .list .item.active{
+    z-index: 2;
+}
+.korosal .list .item.other_one,
+.korosal .list .item.other_two{
+    pointer-events: none;
+}
+
+.list .item.active .main-content {
+    animation: tampilkanKonten 1s ease-in-out 1 forwards;
+}
+@keyframes tampilkanKonten {
+    from{
+        clip-path: circle(0% at 70% 50%);
+    }
+    to{
+        clip-path: circle(100% at 70% 50%);
+    }
+}
+
+.next .item.other_one{
+    z-index: 1;
+}
+
+.next .list .img img,
+.next .list .img figcaption{
+    animation:  nextEfek .5s ease-in-out 1 forwards;
+}
+@keyframes nextEfek {
+    from{
+        transform: translateX(calc(var(--transform-from)));
+    }
+    to{
+        transform: translateX(calc(var(--transform-from) - var(--w-img)));
+    }
+}
+.next .list .item.active img{
+    --transform-from: var(--w-img);
+}
+.next .item.item.other_one .img{
+    z-index: 3;
+    --transform-from: 0px;
+    overflow: hidden;
+}
+.next .item.other_two .img{
+    z-index: 3;
+    --transform-from: calc(var(--w-img) * 2);
+}
+.panah{
+    z-index: 10;
+}
+
+.prev .list .item .img img,
+.prev .list .item .img figcaption{
+    animation: prevEffect .5s ease-in-out 1 forwards;
+}
+@keyframes prevEffect {
+    from{
+        transform: translateX(calc(var(--transform-from)));
+    }to{
+        transform: translateX(calc(var(--transform-from) * var(--w-img)));
+    }
+}
+.prev .list .item.active .img {
+    --transform-from: calc(var(--w-img) * -1);
+    overflow: hidden;
+}
+.prev .list .item.other_one .img{
+    --transform-from: 0px;
+    z-index: 3;
+}
+.prev .list .item.other_two .img{
+    z-index: 3;
+    --transform-from: var(--w-img);
+}
+.prev .list .item.other_two .main-content{
+    opacity: 0;
+}
+
+@media screen and (max-width: 1023px){
+    :root{
+        --hitung: 1;
+        --w-img: 400px;
+    }
+    .korosal .list .item .main-content .content h2{
+        font-size: 3em;
+    }
+}
+@media screen  and (max-width: 767px){
+    .korosal .list .item .img{
+        width: 100%;
+        left: 0;
+        justify-content: center;
+    }
+    .korosal .list .item .img figcaption{
+        color: #fff;
+        width: 100%;
+        text-align: center;
+    }
+    .korosal .list .item .main-content .content{
+        display: none;
+    }
+    .panah {
+        left: 50%;
+        justify-content: center;
+    }
+}
